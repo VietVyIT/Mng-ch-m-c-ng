@@ -1,5 +1,7 @@
 #!/bin/bash
 
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")" || exit 1
+
 # Kiểm tra xem có file .env.docker chưa
 if [ ! -f .env.docker ]; then
   echo "⚠️ Chưa tìm thấy file .env.docker. Đang tạo từ .env.docker.example..."

@@ -8,9 +8,12 @@ Hệ thống tra cứu & quản lý ngày công sinh viên với nhận diện k
 
 ## Cài đặt
 
+Chạy các lệnh cài đặt và khởi chạy trong thư mục `CODE`.
+
 ### Bước 1: Cài đặt dependencies
 
 ```bash
+cd CODE
 npm install
 ```
 
@@ -75,6 +78,8 @@ Nếu bạn đã có sẵn Docker Desktop (trên Windows/Mac) hoặc Docker Engi
 
 ### Bước 1: Chuẩn bị file biến môi trường
 
+Mở terminal trong thư mục `CODE`.
+
 ```bash
 # Copy file môi trường (Nạp thông tin thật nếu deploy lên VPS)
 cp .env.docker.example .env.docker
@@ -83,7 +88,7 @@ cp .env.docker.example .env.docker
 
 ### Bước 2: Khởi chạy
 
-Bạn có thể chạy lệnh này ở thư mục gốc:
+Chạy một trong hai lệnh sau trong thư mục `CODE`.
 
 ```bash
 # Sử dụng script npm đã cấu hình sẵn
@@ -138,7 +143,7 @@ Thành viên chưa có tài khoản sẽ được tạo tự động (mật kh�
 
 ## Nạp danh sách thành viên
 
-File `server/seed/members.json` nằm local (đã gitignore):
+Đặt file `members.json` vào `CODE/server/seed/`, sau đó chạy lệnh dưới đây từ thư mục `CODE`.
 
 ```bash
 npm run seed:members --workspace server
@@ -149,32 +154,35 @@ npm run seed:members --workspace server
 ## Cấu trúc thư mục
 
 ```
-├── Dockerfile
-├── docker-compose.yml
-├── package.json               # Root workspace
-├── client/                    # React + Vite
-│   └── src/
-│       ├── App.jsx
-│       ├── main.jsx
-│       └── styles.css
-├── server/                    # Express API
-│   └── src/
-│       ├── server.js          # Entry point
-│       ├── app.js             # Express config
-│       ├── config/            # env.js, database.js
-│       ├── routes/            # API routes
-│       ├── middlewares/
-│       └── utils/
-└── database/
-    ├── schema.sql
-    └── migrations/
+├── README.md
+└── CODE/
+    ├── Dockerfile
+    ├── docker-compose.yml
+    ├── package.json           # npm workspace
+    ├── client/                # React + Vite
+    │   └── src/
+    │       ├── App.jsx
+    │       ├── main.jsx
+    │       └── styles.css
+    ├── server/                # Express API
+    │   └── src/
+    │       ├── server.js
+    │       ├── app.js
+    │       ├── config/
+    │       ├── routes/
+    │       ├── middlewares/
+    │       └── utils/
+    ├── database/
+    │   ├── schema.sql
+    │   └── migrations/
+    └── nginx/
 ```
 
 ---
 
 ## Lưu ý bảo mật
 
-- Không commit `server/.env` hoặc `server/seed/members.json`
+- Không commit `CODE/server/.env` hoặc `CODE/server/seed/members.json`
 - Mật khẩu lưu bcrypt hash, không plaintext
 - JWT qua header `Authorization: Bearer <token>`
 - Rate limit: 10 lần đăng nhập sai / 5 phút / IP
